@@ -19,13 +19,15 @@ Open: http://localhost:8501
 - Collections without a corresponding expected shipment are flagged as unexpected collections.
 
 ## 3. One thing the AI got wrong and how I caught it
-The initial implementation did not handle duplicate collection records correctly. I inspected the merge output and noticed that duplicate shipments could inflate collected totals. I added duplicate detection and used only the first record provisionally.
+AI couldn't cover few edge cases like:
+- normalising ids, spaces can break the id or lowering the id is better
+- reordered duplicate records table by time
 
 ## 4. One bug I hit and how I fixed it
-Amounts containing commas, such as "1,250", were initially read as strings instead of numbers. I fixed this by removing commas and converting the columns to numeric values using Pandas.
+AI couldn't cover few edge cases like:
+normalising ids, spaces can break the id or lowering the id is better
 
 ## 5. What I would do with more time
-- Add date-wise reconciliation and filtering.
-- Improve duplicate transaction handling with manual verification.
-- Add downloadable reconciliation reports.
-- Add visual indicators for mismatches and collection status.
+- showing multiple reasons per shipment
+- add test cases and check if all the edge cases are covered
+- how many deliveries per day

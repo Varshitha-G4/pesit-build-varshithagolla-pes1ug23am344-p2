@@ -25,6 +25,9 @@ BASE_DIR = Path(__file__).resolve().parent
 expected = pd.read_csv(BASE_DIR / "p2_expected_cod.csv")
 collections = pd.read_csv(BASE_DIR / "p2_collections.csv")
 
+for df in (expected, collections):
+    df["shipment_id"] = df["shipment_id"].str.strip().str.upper()
+    df["rider_id"] = df["rider_id"].str.strip().str.upper()
 
 # Clean amount columns
 expected["expected_amount"] = pd.to_numeric(
@@ -41,7 +44,8 @@ collections["amount"] = pd.to_numeric(
 expected["expected_amount"] = expected["expected_amount"].fillna(0)
 collections["amount"] = collections["amount"].fillna(0)
 
-
+collections["collected_at"] = pd.to_datetime(collections["collected_at"], errors="coerce")
+collections = collections.sort_values("collected_at")
 # -------------------------------
 # 3. IDENTIFY DUPLICATES
 # -------------------------------
